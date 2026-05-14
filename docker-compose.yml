@@ -1,0 +1,33 @@
+services:
+  api:
+    build:
+      context: ./api
+      dockerfile: Dockerfile
+    container_name: toolbox-api
+    ports:
+      - "3000:3000"
+    environment:
+      - EXTERNAL_API_URL=https://echo-serv.tbxnet.com/v1/secret
+      - API_KEY=aSuperSecretKey
+      - PORT=3000
+    healthcheck:
+      test: ["CMD", "wget", "-qO-", "http://localhost:3000/health"]
+      interval: 10s
+      timeout: 5s
+      retries: 3
+      start_period: 15s
+
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+    container_name: toolbox-frontend
+    ports:
+      - "3001:3001"
+    environment:
+      - REACT_APP_API_URL=http://localhost:3000
+      - PORT=3001
+      - HOST=0.0.0.0
+    depends_on:
+      api:
+        condition: service_healthy

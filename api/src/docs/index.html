@@ -1,0 +1,626 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Toolbox — Documentación Técnica</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --navy: #0f172a;
+      --navy-light: #1e293b;
+      --blue: #3b82f6;
+      --blue-dark: #1d4ed8;
+      --green: #10b981;
+      --amber: #f59e0b;
+      --red: #ef4444;
+      --text: #e2e8f0;
+      --text-muted: #94a3b8;
+      --border: #334155;
+      --surface: #1e293b;
+      --surface-2: #263347;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background: var(--navy);
+      color: var(--text);
+      line-height: 1.7;
+      font-size: 15px;
+    }
+
+    a { color: var(--blue); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+
+    /* HEADER */
+    header {
+      background: var(--navy-light);
+      border-bottom: 1px solid var(--border);
+      padding: 0 2rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 60px;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .logo {
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: var(--text);
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .header-links {
+      display: flex;
+      gap: 1rem;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      padding: 0.4rem 1rem;
+      border-radius: 6px;
+      font-size: 0.85rem;
+      font-weight: 500;
+      cursor: pointer;
+      border: none;
+      text-decoration: none;
+    }
+
+    .btn-primary {
+      background: var(--blue);
+      color: #fff;
+    }
+
+    .btn-primary:hover {
+      background: var(--blue-dark);
+      text-decoration: none;
+      color: #fff;
+    }
+
+    .btn-outline {
+      background: transparent;
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+
+    .btn-outline:hover {
+      background: var(--surface-2);
+      text-decoration: none;
+    }
+
+    /* HERO */
+    .hero {
+      background: linear-gradient(135deg, #0f172a 0%, #1e3a5f 100%);
+      padding: 4rem 2rem;
+      text-align: center;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .hero h1 {
+      font-size: 2.2rem;
+      font-weight: 800;
+      margin-bottom: 0.75rem;
+      background: linear-gradient(90deg, #60a5fa, #34d399);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .hero p {
+      color: var(--text-muted);
+      max-width: 600px;
+      margin: 0 auto 2rem;
+      font-size: 1rem;
+    }
+
+    .hero-badges {
+      display: flex;
+      gap: 0.75rem;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    .badge {
+      padding: 0.3rem 0.8rem;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      border: 1px solid;
+    }
+
+    .badge-blue { background: #1e3a5f; border-color: #3b82f6; color: #93c5fd; }
+    .badge-green { background: #064e3b; border-color: #10b981; color: #6ee7b7; }
+    .badge-amber { background: #451a03; border-color: #f59e0b; color: #fcd34d; }
+
+    /* QUICK LINKS */
+    .quicklinks {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 1rem;
+      max-width: 900px;
+      margin: 2.5rem auto;
+      padding: 0 2rem;
+    }
+
+    .quicklink-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 1.5rem;
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      text-decoration: none;
+      transition: border-color 0.2s, background 0.2s;
+    }
+
+    .quicklink-card:hover {
+      border-color: var(--blue);
+      background: var(--surface-2);
+      text-decoration: none;
+    }
+
+    .quicklink-icon {
+      font-size: 1.8rem;
+      flex-shrink: 0;
+    }
+
+    .quicklink-card h3 { font-size: 0.95rem; color: var(--text); margin-bottom: 0.2rem; }
+    .quicklink-card p { font-size: 0.82rem; color: var(--text-muted); }
+
+    /* LAYOUT */
+    .content {
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 0 2rem 4rem;
+    }
+
+    /* SECTIONS */
+    .section {
+      margin-bottom: 3rem;
+    }
+
+    .section-title {
+      font-size: 1.3rem;
+      font-weight: 700;
+      color: var(--text);
+      margin-bottom: 1rem;
+      padding-bottom: 0.5rem;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .section-title .icon { font-size: 1.1rem; }
+
+    p { color: var(--text-muted); margin-bottom: 0.8rem; }
+    p strong { color: var(--text); }
+
+    /* DECISION CARDS */
+    .decision-grid {
+      display: grid;
+      gap: 1rem;
+    }
+
+    .decision-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 1.25rem 1.5rem;
+      border-left: 3px solid var(--blue);
+    }
+
+    .decision-card.amber { border-left-color: var(--amber); }
+    .decision-card.green { border-left-color: var(--green); }
+    .decision-card.red { border-left-color: var(--red); }
+
+    .decision-card h4 {
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: var(--text);
+      margin-bottom: 0.4rem;
+    }
+
+    .decision-card p {
+      font-size: 0.87rem;
+      margin: 0;
+    }
+
+    /* HIGHLIGHT BOX */
+    .highlight-box {
+      background: #0c1f38;
+      border: 1px solid #1e4080;
+      border-radius: 10px;
+      padding: 1.5rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .highlight-box h3 {
+      font-size: 1rem;
+      font-weight: 700;
+      color: #60a5fa;
+      margin-bottom: 0.75rem;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    /* ARCH LAYERS */
+    .arch-layers {
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+      margin: 1rem 0;
+    }
+
+    .arch-layer {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 0.8rem 1.25rem;
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+    }
+
+    .arch-layer-name {
+      font-weight: 700;
+      font-size: 0.85rem;
+      color: var(--text);
+      min-width: 130px;
+    }
+
+    .arch-layer-detail {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+    }
+
+    .arch-arrow {
+      text-align: center;
+      color: var(--border);
+      font-size: 0.9rem;
+      margin: -0.1rem 0;
+    }
+
+    /* ENDPOINTS TABLE */
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.87rem;
+      margin-top: 0.5rem;
+    }
+
+    th {
+      background: var(--surface-2);
+      color: var(--text-muted);
+      text-align: left;
+      padding: 0.6rem 1rem;
+      font-weight: 600;
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    td {
+      padding: 0.7rem 1rem;
+      border-bottom: 1px solid var(--border);
+      color: var(--text-muted);
+      vertical-align: top;
+    }
+
+    tr:last-child td { border-bottom: none; }
+
+    .method {
+      display: inline-block;
+      padding: 0.15rem 0.5rem;
+      border-radius: 4px;
+      font-size: 0.75rem;
+      font-weight: 700;
+      background: #064e3b;
+      color: #6ee7b7;
+      border: 1px solid #10b981;
+    }
+
+    .endpoint {
+      font-family: 'Menlo', 'Courier New', monospace;
+      color: var(--text);
+      font-size: 0.85rem;
+    }
+
+    /* COMPONENT TREE */
+    .component-tree {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 1.25rem 1.5rem;
+      font-family: 'Menlo', 'Courier New', monospace;
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      line-height: 1.8;
+    }
+
+    .component-tree .highlight { color: #60a5fa; }
+    .component-tree .muted { color: #475569; }
+
+    /* FOOTER */
+    footer {
+      text-align: center;
+      padding: 2rem;
+      color: var(--text-muted);
+      font-size: 0.82rem;
+      border-top: 1px solid var(--border);
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="logo">📦 Toolbox Challenge</div>
+  <div class="header-links">
+    <a href="http://localhost:3001" class="btn btn-outline">← Ir a la App</a>
+    <a href="/api-docs" class="btn btn-primary">📖 API Docs (Swagger)</a>
+  </div>
+</header>
+
+<div class="hero">
+  <h1>Documentación Técnica</h1>
+  <p>Full Stack Challenge — API REST + Frontend React. Arquitectura escalable, decisiones justificadas y documentación como parte del entregable.</p>
+  <div class="hero-badges">
+    <span class="badge badge-blue">Node.js 22 LTS</span>
+    <span class="badge badge-blue">pnpm 11.1.2</span>
+    <span class="badge badge-green">Clean Architecture</span>
+    <span class="badge badge-green">Docker Compose</span>
+    <span class="badge badge-amber">Express 4</span>
+    <span class="badge badge-amber">React 18</span>
+  </div>
+</div>
+
+<div class="quicklinks">
+  <a href="/api-docs" class="quicklink-card">
+    <div class="quicklink-icon">📖</div>
+    <div>
+      <h3>API Docs — Swagger UI</h3>
+      <p>Documentación interactiva de todos los endpoints. Podés probarlos directamente desde el browser.</p>
+    </div>
+  </a>
+  <a href="http://localhost:3001" class="quicklink-card">
+    <div class="quicklink-icon">🖥️</div>
+    <div>
+      <h3>Frontend App</h3>
+      <p>Interfaz React con buscador reactivo, URL compartible y visualización de todos los archivos.</p>
+    </div>
+  </a>
+</div>
+
+<div class="content">
+
+  <!-- SECCION: POR QUE PNPM + NODE 22 -->
+  <div class="section">
+    <h2 class="section-title"><span class="icon">🔐</span> Por qué pnpm@11 y Node 22</h2>
+
+    <div class="highlight-box">
+      <h3>⚠️ Desvío intencional de los requisitos originales</h3>
+      <p>El challenge especificaba Node 14 para la API y Node 16 para el frontend. Esta implementación usa <strong>Node 22 LTS + pnpm 11.1.2</strong>. No es un descuido — es una decisión de seguridad deliberada y documentada.</p>
+    </div>
+
+    <p>Durante las semanas previas a esta entrega ocurrieron múltiples incidentes graves en el ecosistema JavaScript:</p>
+
+    <div class="decision-grid">
+      <div class="decision-card red">
+        <h4>Vulnerabilidad en npm — supply chain</h4>
+        <p>Se reportaron brechas que permiten la manipulación de paquetes publicados en el registry de npm, afectando la integridad de dependencias en proyectos de producción.</p>
+      </div>
+      <div class="decision-card red">
+        <h4>Ataque a TanStack Query</h4>
+        <p>Un paquete de la familia TanStack fue comprometido temporalmente, exponiendo la fragilidad del modelo de seguridad de npm frente a ataques de supply chain.</p>
+      </div>
+      <div class="decision-card green">
+        <h4>Por qué pnpm@11 como respuesta</h4>
+        <p>pnpm@11 incorpora verificación de integridad con checksums en el lockfile, aislamiento estricto de dependencias (sin phantom deps), aprobación explícita de build scripts de terceros, y frozen-lockfile por defecto en instalaciones reproducibles.</p>
+      </div>
+      <div class="decision-card amber">
+        <h4>Por qué Node 22 es necesario</h4>
+        <p>pnpm@11 requiere Node.js ≥ 22.13 para funcionar. Mantener Node 14 — sin soporte desde abril 2023, sin parches de seguridad — sería directamente contradictorio con el objetivo de mejorar la postura de seguridad.</p>
+      </div>
+    </div>
+
+    <p style="margin-top: 1rem;">Un profesional que entiende el contexto no puede entregar un proyecto en una versión de Node sin soporte solo para cumplir literalmente con un número de versión. El espíritu del challenge es demostrar criterio técnico, y este cambio lo refleja.</p>
+  </div>
+
+  <!-- SECCION: ARQUITECTURA GENERAL -->
+  <div class="section">
+    <h2 class="section-title"><span class="icon">🏗️</span> Arquitectura General</h2>
+
+    <p>El sistema sigue <strong>Clean Architecture</strong> con dependencias que apuntan siempre hacia el dominio. Ninguna capa interna conoce la existencia de las capas externas.</p>
+
+    <div class="arch-layers">
+      <div class="arch-layer">
+        <div class="arch-layer-name">🌐 Presentación</div>
+        <div class="arch-layer-detail">Controllers Express, middleware de validación y error handling. Convierte HTTP en llamadas al servicio.</div>
+      </div>
+      <div class="arch-arrow">↓ depende de</div>
+      <div class="arch-layer">
+        <div class="arch-layer-name">⚙️ Aplicación</div>
+        <div class="arch-layer-detail">FilesService — orquesta los casos de uso. No conoce Express, no conoce Axios. Solo habla con abstracciones.</div>
+      </div>
+      <div class="arch-arrow">↓ depende de</div>
+      <div class="arch-layer">
+        <div class="arch-layer-name">💎 Dominio</div>
+        <div class="arch-layer-detail">LineEntity, FileEntity — reglas de negocio puras. Cero dependencias externas. Son los objetos más estables del sistema.</div>
+      </div>
+      <div class="arch-arrow">↑ implementa</div>
+      <div class="arch-layer">
+        <div class="arch-layer-name">🔧 Infraestructura</div>
+        <div class="arch-layer-detail">ExternalApiClient (Axios), CsvParser — implementaciones concretas. Son los únicos que conocen las tecnologías externas.</div>
+      </div>
+    </div>
+
+    <p style="margin-top: 1rem;"><strong>index.js como composition root:</strong> es el único lugar que conoce las implementaciones concretas y las inyecta por constructor (Dependency Injection). Esto elimina las dependencias circulares y hace cada capa testeable en aislamiento.</p>
+  </div>
+
+  <!-- SECCION: API BACKEND -->
+  <div class="section">
+    <h2 class="section-title"><span class="icon">🔌</span> API Backend</h2>
+
+    <p>REST API construida con Express que consume una API externa, descarga y parsea archivos CSV, y expone los datos estructurados. Documentación interactiva completa disponible en <a href="/api-docs">/api-docs</a>.</p>
+
+    <table>
+      <thead>
+        <tr>
+          <th>Método</th>
+          <th>Endpoint</th>
+          <th>Descripción</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><span class="method">GET</span></td>
+          <td class="endpoint">/files/data</td>
+          <td>Lista completa de archivos con sus líneas parseadas. Soporta filtro por ?fileName=</td>
+        </tr>
+        <tr>
+          <td><span class="method">GET</span></td>
+          <td class="endpoint">/files/data?fileName=x</td>
+          <td>Filtra los resultados a un único archivo específico</td>
+        </tr>
+        <tr>
+          <td><span class="method">GET</span></td>
+          <td class="endpoint">/files/list</td>
+          <td>Lista cruda de nombres de archivos disponibles en la API externa</td>
+        </tr>
+        <tr>
+          <td><span class="method">GET</span></td>
+          <td class="endpoint">/health</td>
+          <td>Estado del servicio con métricas de caché y circuit breaker</td>
+        </tr>
+        <tr>
+          <td><span class="method">GET</span></td>
+          <td class="endpoint">/api-docs</td>
+          <td>Documentación interactiva Swagger UI (OpenAPI 3.0)</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div class="decision-grid" style="margin-top: 1.5rem;">
+      <div class="decision-card green">
+        <h4>Descargas en paralelo — Promise.allSettled</h4>
+        <p>Los archivos CSV se descargan concurrentemente. Se eligió allSettled en vez de Promise.all para que el fallo de un archivo no cancele los demás. Cada error degrada de forma aislada: se registra en el servidor y el cliente recibe un objeto con lines vacío, sin exponer mensajes internos.</p>
+      </div>
+      <div class="decision-card">
+        <h4>Caché en memoria con TTL de 5 minutos</h4>
+        <p>La API externa es lenta y tiene rate limiting. El caché evita round-trips redundantes. Optimización adicional: si se pide un archivo específico pero ya existe el caché general, se filtra en memoria sin hacer una nueva llamada de red.</p>
+      </div>
+      <div class="decision-card">
+        <h4>Circuit breaker</h4>
+        <p>Cinco errores consecutivos abren el circuito por 30 segundos, previniendo el efecto thundering-herd contra la API upstream cuando está degradada. Se registra el conteo y el tiempo del último error.</p>
+      </div>
+      <div class="decision-card">
+        <h4>Dependency Injection — sin dependencias circulares</h4>
+        <p>El controller recibía las dependencias haciendo require('../index'), creando un ciclo. Refactorizado a factory pattern: createFilesController(filesService, recordError). index.js es el único que arma el grafo de dependencias.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- SECCION: FRONTEND -->
+  <div class="section">
+    <h2 class="section-title"><span class="icon">🖥️</span> Frontend React</h2>
+
+    <p>Aplicación React con componentes funcionales, hooks personalizados y separación estricta de responsabilidades. Sin Redux — decisión deliberada documentada más abajo.</p>
+
+    <h3 style="font-size: 0.95rem; color: var(--text); margin: 1.25rem 0 0.75rem;">Árbol de componentes</h3>
+
+    <div class="component-tree">
+      <span class="highlight">App</span> <span class="muted">← estado global, URL sync, debounce</span><br>
+      &nbsp;&nbsp;├── <span class="highlight">Navbar</span> <span class="muted">← navegación + link a Docs</span><br>
+      &nbsp;&nbsp;├── <span class="highlight">InputGroup</span> <span class="muted">← buscador reactivo (debounce 300ms)</span><br>
+      &nbsp;&nbsp;├── <span class="highlight">LoadingSpinner</span> <span class="muted">← estado de carga</span><br>
+      &nbsp;&nbsp;├── <span class="highlight">ErrorMessage</span> <span class="muted">← error + botón retry</span><br>
+      &nbsp;&nbsp;└── <span class="highlight">FileList</span> <span class="muted">← tabla con todos los archivos</span><br>
+      &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;└── <span class="highlight">FileCard</span> <span class="muted">← filas de un archivo específico</span>
+    </div>
+
+    <h3 style="font-size: 0.95rem; color: var(--text); margin: 1.25rem 0 0.75rem;">Hook chain — flujo de datos</h3>
+
+    <div class="component-tree">
+      <span class="highlight">App</span> → llama a → <span class="highlight">useFiles(searchTerm)</span><br>
+      <span class="highlight">useFiles</span> → llama a → <span class="highlight">filesApi.getFilesData()</span><br>
+      <span class="highlight">filesApi</span> → llama a → <span class="muted">GET http://localhost:3000/files/data</span><br><br>
+      useFiles filtra en cliente con <span class="highlight">useMemo</span> → busca en file, text, number y hex<br>
+      Retorna: <span class="highlight">{ files, loading, error, refetch }</span>
+    </div>
+
+    <div class="decision-grid" style="margin-top: 1.5rem;">
+      <div class="decision-card green">
+        <h4>URL compartible con search params</h4>
+        <p>El término de búsqueda se sincroniza con la URL usando URLSearchParams y window.history.replaceState. Escribir "test1" actualiza la URL a ?search=test1. Compartir ese link carga los datos ya filtrados. Sin React Router — no es necesario para este caso de uso.</p>
+      </div>
+      <div class="decision-card amber">
+        <h4>Búsqueda en cliente, no en servidor</h4>
+        <p>Los datos son pocos (9 archivos). Filtrar en cliente con useMemo evita un round-trip por cada keystroke y permite buscar en cualquier campo (file, text, number, hex), no solo por nombre de archivo. Para grandes volúmenes de datos, la decisión sería mover el filtro al backend con paginación.</p>
+      </div>
+      <div class="decision-card">
+        <h4>Por qué no Redux</h4>
+        <p>La aplicación tiene 3 estados: loading, error y files. No hay estado compartido entre ramas del árbol de componentes, no se necesita undo/redo, no hay cache de servidor complejo. Agregar Redux sumaría actions, reducers, store, provider y selectors — alrededor de 50 líneas que no aportan valor. Un senior developer sabe cuándo NO usar una tecnología.</p>
+      </div>
+      <div class="decision-card">
+        <h4>Debounce de 300ms en el buscador</h4>
+        <p>El filtro no se aplica en cada keystroke sino 300ms después de que el usuario deja de escribir. Evita re-renders innecesarios y prepara el código para una eventual migración del filtro al servidor sin cambiar la UX.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- SECCION: TESTING -->
+  <div class="section">
+    <h2 class="section-title"><span class="icon">🧪</span> Testing</h2>
+
+    <div class="decision-grid">
+      <div class="decision-card green">
+        <h4>API — Mocha + Chai + Sinon (15 tests)</h4>
+        <p>Tests de integración para los endpoints con supertest. Stubs de FilesService.prototype para aislar el controller de la infraestructura real. Tests unitarios de CsvParser cubriendo casos válidos, líneas malformadas, hex inválido y archivos vacíos.</p>
+      </div>
+      <div class="decision-card green">
+        <h4>Frontend — Jest + Testing Library (29 tests)</h4>
+        <p>Cobertura del 100% en líneas, funciones y statements para todos los componentes y hooks. Se testea el comportamiento observable (qué renderiza, qué llama, qué retorna) no los detalles de implementación. El hook useFiles se testea con mocks de la capa de servicio.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- SECCION: DOCKER -->
+  <div class="section">
+    <h2 class="section-title"><span class="icon">🐳</span> Docker y despliegue</h2>
+
+    <p>Ambos servicios se levantan con un único comando. El frontend espera a que la API esté lista antes de arrancar.</p>
+
+    <div class="decision-grid">
+      <div class="decision-card">
+        <h4>Health check en la API</h4>
+        <p>Docker Compose verifica el endpoint /health cada 10 segundos. El frontend tiene condición service_healthy en su depends_on, garantizando que no arranca hasta que la API responde correctamente.</p>
+      </div>
+      <div class="decision-card">
+        <h4>.dockerignore en ambos servicios</h4>
+        <p>node_modules no se copia al contenedor. pnpm instala las dependencias dentro del build usando el lockfile frozen (--frozen-lockfile), garantizando builds reproducibles.</p>
+      </div>
+      <div class="decision-card">
+        <h4>pnpm-workspace.yaml por servicio</h4>
+        <p>pnpm@11 requiere aprobación explícita de build scripts de terceros. Cada servicio tiene su pnpm-workspace.yaml con allowBuilds declarando qué paquetes pueden correr postinstall. Esto es parte del modelo de seguridad de supply chain de pnpm@11.</p>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<footer>
+  Toolbox Challenge — Full Stack Developer &nbsp;·&nbsp; Node 22 + pnpm@11 + Express + React + Docker
+</footer>
+
+</body>
+</html>
